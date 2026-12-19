@@ -212,7 +212,7 @@ namespace ChessEngine.Engine // Reverted to original namespace
 
         public void InitiateBoard(string fen)
         {
-            ChessBoard = new Board(fen);
+            ChessBoard = new Board(fen) { RepeatedMove = 1 };
 
             // A new position is a new game state: clear move/repetition history so
             // SaveCurrentGameMove's duplicate-FEN scan doesn't pick up entries from
