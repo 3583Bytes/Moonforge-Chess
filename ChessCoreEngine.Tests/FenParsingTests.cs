@@ -7,6 +7,17 @@ namespace ChessCoreEngine.Tests;
 [TestFixture]
 public class FenParsingTests
 {
+    [TestCase("7k/8/8/8/8/8/R7/K7 w - - 99 50", "a2b2", "7k/8/8/8/8/8/1R6/K7 b - - 100 50")]
+    [TestCase("7k/8/5KQ1/8/8/8/8/8 w - - 149 76", "g6g7", "7k/6Q1/5K2/8/8/8/8/8 b - - 150 76")]
+    public void TrailingEmptySquares_PreserveCountersThroughNextMove(
+        string fen, string move, string expectedFen)
+    {
+        var engine = new Engine(fen);
+        Assert.That(engine.FEN, Is.EqualTo(fen));
+        Assert.That(engine.MovePieceAN(move), Is.True);
+        Assert.That(engine.FEN, Is.EqualTo(expectedFen));
+    }
+
     [TestCase("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")]
     [TestCase("4k3/8/8/8/8/8/4P3/4K3 w - - 100 42")]
     [TestCase("r3k2r/8/8/8/8/8/8/R3K2R b Kq e3 70 1234")]
