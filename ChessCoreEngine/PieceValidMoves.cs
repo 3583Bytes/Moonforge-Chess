@@ -219,7 +219,8 @@ namespace ChessEngine.Engine
                 if (board.Squares[63].Piece != null)
                 {
                     //Check if the Right Rook is still in the correct position
-                    if (board.Squares[63].Piece.PieceType == ChessPieceType.Rook)
+                    if (board.Squares[63].Piece.PieceType == ChessPieceType.Rook
+                        && !board.Squares[63].Piece.Moved)
                     {
                         if (board.Squares[63].Piece.PieceColor == king.PieceColor)
                         {
@@ -244,7 +245,8 @@ namespace ChessEngine.Engine
                 if (board.Squares[56].Piece != null)
                 {
                     //Check if the Left Rook is still in the correct position
-                    if (board.Squares[56].Piece.PieceType == ChessPieceType.Rook)
+                    if (board.Squares[56].Piece.PieceType == ChessPieceType.Rook
+                        && !board.Squares[56].Piece.Moved)
                     {
                         if (board.Squares[56].Piece.PieceColor == king.PieceColor)
                         {
