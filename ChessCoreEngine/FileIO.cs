@@ -20,24 +20,16 @@ namespace ChessEngine.Engine
 
                 gameBook.Add(move);
 
-                foreach (OpeningMove move1 in gameBook)
+                // Each recorded move starts at one prior position, including
+                // the initial position. Count the current position once more.
+                int occurrences = 1;
+                foreach (OpeningMove entry in gameBook)
                 {
-                    byte repeatedMoves = 0;
-
-                    foreach (OpeningMove move2 in gameBook)
-                    {
-                        if (move1.EndingFEN == move2.EndingFEN)
-                        {
-                            repeatedMoves++;
-                        }
-                    }
-
-                    if (previousBoard.RepeatedMove < repeatedMoves)
-                    {
-                        previousBoard.RepeatedMove = repeatedMoves;
-                        currentBoard.RepeatedMove = repeatedMoves;
-                    }
+                    if (entry.StartingFEN == move.EndingFEN)
+                        occurrences++;
                 }
+
+                currentBoard.RepeatedMove = (byte)Math.Min(occurrences, byte.MaxValue);
                 if (currentBoard.RepeatedMove >= 3)
                 {
                     currentBoard.StaleMate = true;
