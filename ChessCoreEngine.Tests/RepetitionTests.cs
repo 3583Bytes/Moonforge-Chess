@@ -13,6 +13,19 @@ public class RepetitionTests
     }
 
     [Test]
+    public void ContinuingAfterThreefoldRepetitionClearsStaleMate()
+    {
+        var engine = new Engine();
+        PlayCycle(engine);
+        PlayCycle(engine);
+        Assert.That(engine.RepeatedMove, Is.True);
+
+        Assert.That(engine.MovePieceAN("e2e4"), Is.True);
+        Assert.That(engine.RepeatedMove, Is.False);
+        Assert.That(engine.StaleMate, Is.False);
+    }
+
+    [Test]
     public void TwoCyclesReturnToStartingPositionForThirdTime()
     {
         var engine = new Engine();
