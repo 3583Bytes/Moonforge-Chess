@@ -356,8 +356,10 @@ namespace ChessEngine.Engine
                 piece.ValidMoves = new Stack<byte>(piece.LastValidMoveCount);
             }
 
-            byte blackRooksMoved = 0;
-            byte whiteRooksMoved = 0;
+            // A promoted rook can be a third rook. Only an unmoved rook on
+            // its home square can preserve a castling right for its side.
+            bool blackHasUnmovedRook = false;
+            bool whiteHasUnmovedRook = false;
 
             //Calculate Remaining Material on Board to make the End Game Decision
             int remainingPieces = 0;
@@ -447,18 +449,13 @@ namespace ChessEngine.Engine
                         }
                     case ChessPieceType.Rook:
                         {
-                            if (sqr.Piece.Moved)
+                            if (!sqr.Piece.Moved)
                             {
-                                if (sqr.Piece.PieceColor == ChessPieceColor.Black)
-                                {
-                                    blackRooksMoved++;
-                                }
-                                else
-                                {
-                                    whiteRooksMoved++;
-                                }
+                                if (sqr.Piece.PieceColor == ChessPieceColor.Black && (x == 0 || x == 7))
+                                    blackHasUnmovedRook = true;
+                                if (sqr.Piece.PieceColor == ChessPieceColor.White && (x == 56 || x == 63))
+                                    whiteHasUnmovedRook = true;
                             }
-
 
                             for (byte i = 0; i < MoveArrays.RookTotalMoves1[x]; i++)
                             {
@@ -601,11 +598,11 @@ namespace ChessEngine.Engine
                 }
             }
 
-            if (blackRooksMoved > 1)
+            if (!blackHasUnmovedRook)
             {
                 board.BlackCanCastle = false;
             }
-            if (whiteRooksMoved > 1)
+            if (!whiteHasUnmovedRook)
             {
                 board.WhiteCanCastle = false;
             }
