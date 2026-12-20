@@ -449,10 +449,9 @@ namespace ChessEngine.Engine
                 board.LastMove.PawnPromotedTo = ChessPieceType.None;
             }
 
-            if ( board.HalfMoveClock >= 100)
-            {
-                board.StaleMate = true;
-            }
+            // A draw flag from the previous position must not survive a continuation.
+            // Repetition and legal-move checks run later for this position.
+            board.StaleMate = board.HalfMoveClock >= 100;
 
             // Recompute the Zobrist hash from the post-move board state. We do
             // this fresh rather than incrementally so we don't have to thread
